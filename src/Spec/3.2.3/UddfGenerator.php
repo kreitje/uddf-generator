@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kreitje\UddfGenerator\Spec\V323;
 
 use Kreitje\UddfGenerator\Spec\IUDDFGeneratorVersion;
+use Kreitje\UddfGenerator\XmlDocument;
 use Kreitje\UddfGenerator\XmlSerializable;
 use Kreitje\UddfGenerator\Spec\V323\Business\Business;
 use Kreitje\UddfGenerator\Spec\V323\DecoModel\DecoModel;
@@ -43,7 +44,7 @@ final class UddfGenerator implements XmlSerializable, IUDDFGeneratorVersion
 
     public function generate(): string
     {
-        $doc = new \DOMDocument('1.0', 'UTF-8');
+        $doc = new XmlDocument('1.0', 'UTF-8');
         $doc->formatOutput = true;
         $doc->appendChild($this->toXml($doc));
 
